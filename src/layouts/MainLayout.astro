@@ -1,9 +1,30 @@
+
 ---
+import WanderingFlag from "../components/WanderingFlag.astro";
+
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
+
+// Show the wandering flag only on main pages
+const flagPages = [
+  "/",
+  "/photo",
+  "/video",
+  "/video/stories",
+  "/video/street",
+  "/art",
+  "/words",
+  "/music"
+];
+
+// Normalize URLs with or without a trailing slash
+const currentPath =
+  Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const showFlag = flagPages.includes(currentPath);
 ---
 
 <!DOCTYPE html>
@@ -17,6 +38,8 @@ const { title } = Astro.props;
 
   <body>
     <slot />
+
+    {showFlag && <WanderingFlag />}
   </body>
 
   <style is:global>
@@ -37,8 +60,8 @@ const { title } = Astro.props;
 
     html,
     body {
-    margin: 0;
-    padding: 0;
-}
+      margin: 0;
+      padding: 0;
+    }
   </style>
 </html>
